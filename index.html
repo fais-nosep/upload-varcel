@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File | Vercel Deployment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <i class="fa-solid fa-cloud-arrow-up fa-3x"></i>
+            <h2>Memuat...</h2>
+        </div>
+    </div>
+
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header id="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fa-solid fa-cloud"></i>
+                <span>Upload File</span>
+            </div>
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <nav id="nav-menu">
+                <ul>
+                    <li><a href="#" data-target="home-section" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+                    <li><a href="#" data-target="upload-section"><i class="fa-solid fa-upload"></i> Upload</a></li>
+                    <li><a href="#" data-target="history-section"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat</a></li>
+                    <li><a href="#" data-target="about-section"><i class="fa-solid fa-circle-info"></i> Tentang</a></li>
+                    <li><a href="#" data-target="settings-section"><i class="fa-solid fa-gear"></i> Pengaturan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="home-section" class="section active-section fade-in">
+            <div class="banner glass-card">
+                <i class="fa-solid fa-rocket fa-4x banner-icon"></i>
+                <h1 class="title">Upload File</h1>
+                <p class="subtitle">Deploy file HTML ke Vercel hanya dengan sekali klik.</p>
+                <button class="btn btn-primary" id="btn-mulai-upload">
+                    <i class="fa-solid fa-play"></i> Mulai Upload
+                </button>
+            </div>
+        </section>
+
+        <section id="upload-section" class="section fade-in hidden">
+            <div class="glass-card upload-card">
+                <h2><i class="fa-solid fa-cloud-arrow-up"></i> Deploy ke Vercel</h2>
+                <form id="upload-form">
+                    <div class="input-group">
+                        <label for="vercel-token"><i class="fa-solid fa-key"></i> Vercel Token</label>
+                        <input type="password" id="vercel-token" placeholder="Masukkan token Vercel" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="project-name"><i class="fa-solid fa-folder-open"></i> Nama Project</label>
+                        <input type="text" id="project-name" placeholder="Contoh: my-web-project" required>
+                    </div>
+
+                    <div class="drag-drop-zone" id="drop-zone">
+                        <i class="fa-solid fa-file-code fa-3x"></i>
+                        <p>Drag & Drop file <strong>index.html</strong> di sini</p>
+                        <span>atau</span>
+                        <input type="file" id="file-input" accept=".html" hidden required>
+                        <button type="button" class="btn btn-outline" id="btn-browse">Pilih File</button>
+                        <p id="file-name-display" class="file-name"></p>
+                    </div>
+
+                    <div id="deploy-status-container" class="hidden">
+                        <div class="progress-wrapper">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                        <div class="logs" id="deploy-logs">
+                            <p class="log-info"><i class="fa-solid fa-circle-info"></i> Menunggu proses dimulai...</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-deploy">
+                        <i class="fa-solid fa-paper-plane"></i> Mulai Deploy
+                    </button>
+                </form>
+            </div>
+
+            <div id="result-card" class="glass-card result-card hidden slide-up">
+                <h3><i class="fa-solid fa-circle-check"></i> Deploy Berhasil</h3>
+                <div class="result-details">
+                    <p><strong>Project:</strong> <span id="res-project"></span></p>
+                    <p><strong>URL:</strong> <a href="#" target="_blank" id="res-url"></a></p>
+                    <p><strong>Status:</strong> <span class="badge success">Sukses</span></p>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-outline" id="btn-copy-url"><i class="fa-solid fa-copy"></i> Copy URL</button>
+                    <a href="#" target="_blank" class="btn btn-primary" id="btn-open-web"><i class="fa-solid fa-globe"></i> Buka Website</a>
+                    <button class="btn btn-outline" id="btn-deploy-again"><i class="fa-solid fa-rotate-right"></i> Deploy Lagi</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="history-section" class="section fade-in hidden">
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Deploy</h2>
+                <div class="table-responsive">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>URL</th>
+                                <th>Tanggal</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            </tbody>
+                    </table>
+                </div>
+                <div id="empty-history" class="empty-state hidden">
+                    <i class="fa-solid fa-box-open fa-3x"></i>
+                    <p>Belum ada riwayat deploy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-section" class="section fade-in hidden">
+            <div class="glass-card about-card text-center">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-astronaut fa-4x"></i>
+                </div>
+                <h2>faisdobleng</h2>
+                <p class="role">Developer</p>
+                <p class="bio">Pengembang website "Upload File". Website ini dibuat menggunakan antarmuka modern, elegan, dengan arsitektur berbasis API Vercel sepenuhnya dari sisi klien.</p>
+            </div>
+        </section>
+
+        <section id="settings-section" class="section fade-in hidden">
+            <div class="glass-card">
+                <h2><i class="fa-solid fa-gear"></i> Pengaturan</h2>
+                <ul class="settings-list">
+                    <li>
+                        <div class="setting-info">
+                            <i class="fa-solid fa-moon"></i>
+                            <div>
+                                <h4>Tema Gelap Transparan</h4>
+                                <p>Tema default sistem tidak dapat diubah.</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-toggle-on fa-2x toggle-active"></i>
+                    </li>
+                    <li>
+                        <div class="setting-info">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <div>
+                                <h4>Reset Riwayat</h4>
+                                <p>Hapus semua data riwayat dari browser ini.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" id="btn-clear-history">Reset</button>
+                    </li>
+                    <li>
+                        <div class="setting-info">
+                            <i class="fa-solid fa-broom"></i>
+                            <div>
+                                <h4>Hapus Cache</h4>
+                                <p>Bersihkan formulir dan data tersimpan.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" id="btn-clear-cache">Hapus</button>
+                    </li>
+                </ul>
+                <div class="version-info">
+                    <p>Versi Website: 1.0.0</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container text-center glass-footer">
+            <p><strong>Upload File</strong></p>
+            <p>Developer: <span>faisdobleng</span></p>
+            <p class="copyright">Copyright &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
